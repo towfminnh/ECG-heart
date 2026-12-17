@@ -1,0 +1,52 @@
+name: cardiovision-portal
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: tdm
+      POSTGRES_USER: tdm
+      POSTGRES_PASSWORD: ${CARDIO_POSTGRES_PASSWORD:-tdm-local-only}
+    volumes:
+      - portal-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tdm", "-d", "tdm"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  mailbox:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:${CARDIO_MAIL_PORT:-8025}:8025"
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${CARDIO_PORTAL_PORT:-8001}:8000"
+    environment:
+      CARDIO_POSTGRES_DSN: "host=postgres dbname=tdm user=tdm"
+      PGPASSWORD: ${CARDIO_POSTGRES_PASSWORD:-tdm-local-only}
+      CARDIO_SMTP_HOST: mailbox
+      CARDIO_PORTAL_ORIGIN: http://127.0.0.1:${CARDIO_PORTAL_PORT:-8001}
+      CARDIO_MODEL_DIR: /model
+      CARDIO_MINUTE_LIMIT: ${CARDIO_MINUTE_LIMIT:-30}
+      CARDIO_DAILY_LIMIT: ${CARDIO_DAILY_LIMIT:-300}
+    volumes:
+      - type: bind
+        source: ${CARDIO_MODEL_HOST_DIR:-./.local/model}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailbox:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  portal-db:

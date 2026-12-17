@@ -1,0 +1,24 @@
+{
+  "dataset": "PTB-XL 1.0.3",
+  "fold": 10,
+  "record": "records100/00000/00573_lr",
+  "record_sha256": {
+    "hea": "4e1de0af750d54fae9f4d3e0bf9be59a1461d7c61f962a921de607688db9ad8e",
+    "dat": "8660e9948323262a4f0e0d04824063c9225912630aa40ad486530c2077ed1048"
+  },
+  "model_version": "ptbxl-ecg-resnet@52f129379f47ae7d6c7ba93cad9deea91bdfe509",
+  "model_sha256": "2d2232b2c7f3c905c1e9d67c94db75ed03476c2b3260c0b783376ec910210ab8",
+  "config_sha256": "a4810ea0b473a48ac258c5ee645e32c668294805f80112cb8548fa28d1498469",
+  "label": "HYP",
+  "reference_labels": [
+    "STTC",
+    "HYP"
+  ],
+  "predicted_labels": [
+    "MI",
+    "STTC",
+    "CD"
+  ],
+  "score": 0.025516544164060517,
+  "threshold": 0.25
+}

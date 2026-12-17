@@ -1,0 +1,100 @@
+{
+  "dataset": "PTB-XL 1.0.3",
+  "fold": 10,
+  "model_version": "ptbxl-ecg-resnet@52f129379f47ae7d6c7ba93cad9deea91bdfe509",
+  "model_sha256": "2d2232b2c7f3c905c1e9d67c94db75ed03476c2b3260c0b783376ec910210ab8",
+  "config_sha256": "a4810ea0b473a48ac258c5ee645e32c668294805f80112cb8548fa28d1498469",
+  "manifest_sha256": "b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d",
+  "metadata_sha256": {
+    "ptbxl_database.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+    "scp_statements.csv": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f"
+  },
+  "fold_records": 2198,
+  "evaluated_records": 2158,
+  "excluded_without_diagnostic_superclass": 40,
+  "evaluated_patients": 1877,
+  "macro_auroc": 0.9247227965007216,
+  "macro_average_precision": 0.8223355185924411,
+  "macro_f1": 0.7453874147472366,
+  "exact_match": 0.5861909175162188,
+  "hamming_loss": 0.12354031510658017,
+  "record_errors": {
+    "exact_match": 1265,
+    "extra_only": 415,
+    "missing_only": 169,
+    "extra_and_missing": 309
+  },
+  "records_without_predictions": 20,
+  "per_label": {
+    "NORM": {
+      "threshold": 0.45,
+      "support": 963,
+      "tp": 866,
+      "fp": 193,
+      "fn": 97,
+      "tn": 1002,
+      "auroc": 0.9411697232758509,
+      "average_precision": 0.9186182590388069,
+      "precision": 0.817752596789424,
+      "recall": 0.8992731048805815,
+      "false_positive_rate": 0.16150627615062763,
+      "f1": 0.8565776458951533
+    },
+    "MI": {
+      "threshold": 0.25,
+      "support": 550,
+      "tp": 443,
+      "fp": 182,
+      "fn": 107,
+      "tn": 1426,
+      "auroc": 0.9272919493441881,
+      "average_precision": 0.8394823270009415,
+      "precision": 0.7088,
+      "recall": 0.8054545454545454,
+      "false_positive_rate": 0.11318407960199005,
+      "f1": 0.7540425531914894
+    },
+    "STTC": {
+      "threshold": 0.4,
+      "support": 521,
+      "tp": 425,
+      "fp": 182,
+      "fn": 96,
+      "tn": 1455,
+      "auroc": 0.9308892138022248,
+      "average_precision": 0.8260733199866925,
+      "precision": 0.700164744645799,
+      "recall": 0.8157389635316699,
+      "false_positive_rate": 0.11117898594990837,
+      "f1": 0.7535460992907801
+    },
+    "CD": {
+      "threshold": 0.4,
+      "support": 496,
+      "tp": 370,
+      "fp": 118,
+      "fn": 126,
+      "tn": 1544,
+      "auroc": 0.9202828403400489,
+      "average_precision": 0.8445055850281012,
+      "precision": 0.7581967213114754,
+      "recall": 0.7459677419354839,
+      "false_positive_rate": 0.07099879663056559,
+      "f1": 0.7520325203252033
+    },
+    "HYP": {
+      "threshold": 0.25,
+      "support": 262,
+      "tp": 182,
+      "fp": 152,
+      "fn": 80,
+      "tn": 1744,
+      "auroc": 0.9039802557412955,
+      "average_precision": 0.6829981019076632,
+      "precision": 0.5449101796407185,
+      "recall": 0.6946564885496184,
+      "false_positive_rate": 0.08016877637130802,
+      "f1": 0.610738255033557
+    }
+  }
+}

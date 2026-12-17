@@ -1,0 +1,116 @@
+<link rel="stylesheet" href="/assets/workspace.css">
+<section id="tdm-workspace" class="wrap workspace" data-enter>
+  <header class="workspace-header">
+    <div><h1 data-copy="workspace">Không gian TDM</h1><p id="team-context" aria-live="polite"></p></div>
+    <button id="logout" class="button outline" type="button" data-copy="logout" hidden>Đăng xuất</button>
+  </header>
+  <p id="workspace-status" class="workspace-status" role="status"></p>
+
+  <div id="account-panel" class="workspace-panel">
+    <h2 id="account-title">Đăng nhập</h2>
+    <form id="account-form" class="workspace-form" autocomplete="off">
+      <label id="email-field"><span data-copy="email">Email</span><input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+      <label id="password-field"><span data-copy="password">Mật khẩu</span><input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <button class="button primary" id="account-submit">Đăng nhập</button>
+    </form>
+    <div id="account-actions" class="workspace-links">
+      <button data-mode="login" data-copy="login" type="button">Đăng nhập</button>
+      <button data-mode="register" data-copy="register" type="button">Tạo tài khoản</button>
+      <button data-mode="forgot" data-copy="forgot" type="button">Quên mật khẩu</button>
+      <button data-mode="resend" data-copy="resend" type="button">Gửi lại email xác minh</button>
+    </div>
+  </div>
+
+  <div id="setup-panel" class="workspace-panel" hidden>
+    <button id="accept-invite" class="button primary" type="button" data-copy="accept" hidden>Chấp nhận lời mời</button>
+    <form id="team-form" class="workspace-form">
+      <label><span data-copy="teamName">Tên tổ chức</span><input name="name" required maxlength="100"></label>
+      <button class="button primary" data-copy="createTeam">Tạo tổ chức</button>
+    </form>
+    <form id="select-form" class="workspace-form">
+      <label><span data-copy="team">Tổ chức</span><select name="organization_id"></select></label>
+      <button class="button outline" data-copy="selectTeam">Mở tổ chức</button>
+    </form>
+  </div>
+
+  <div id="workspace-main" hidden>
+    <div class="workspace-links workspace-tabs" aria-label="Workspace">
+      <button type="button" data-view="overview" data-copy="overview">Tổng quan</button>
+      <button type="button" data-view="test" data-copy="test">Test ECG</button>
+      <button type="button" data-view="usage" data-copy="usage">Usage</button>
+      <button type="button" data-view="keys" data-copy="keys" data-owner>API keys</button>
+      <button type="button" data-view="members" data-copy="members" data-owner>Thành viên</button>
+      <button type="button" data-view="settings" data-copy="switchTeam">Đổi tổ chức</button>
+    </div>
+
+    <section data-screen="overview" class="workspace-panel">
+      <h2 data-copy="overview">Tổng quan</h2>
+      <p id="overview-usage"></p>
+      <div class="workspace-links">
+        <button type="button" data-view="test" data-copy="test">Test ECG</button>
+        <button type="button" data-view="keys" data-copy="keys" data-owner>API keys</button>
+        <a href="/api-docs">API Docs</a>
+      </div>
+    </section>
+
+    <section data-screen="test" hidden>
+      <h2 data-copy="test">Test ECG</h2>
+      <p data-copy="cost">Mỗi lượt chạy hợp lệ dùng một đơn vị quota của tổ chức.</p>
+      <div class="console workspace-console">
+        <div class="signal-panel">
+          <div class="workspace-links">
+            <button id="use-sample" class="button outline" type="button" data-copy="sample">Mẫu TDM</button>
+            <button id="choose-file" class="button outline" type="button" data-copy="file">Chọn JSON</button>
+            <input id="ecg-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <label><span data-copy="lead">Lead</span><select id="test-lead" disabled></select></label>
+          <canvas id="test-waveform" role="img" aria-label="ECG"></canvas>
+          <p id="test-source" class="small" role="status"></p>
+        </div>
+        <div class="output-panel">
+          <h3 data-copy="result">Kết quả</h3>
+          <dl class="scores" id="test-scores"></dl>
+          <button id="test-run" class="button primary" type="button" data-copy="run" disabled>Chạy inference</button>
+          <details id="result-json" hidden><summary data-copy="raw">JSON kết quả</summary><pre></pre></details>
+        </div>
+      </div>
+    </section>
+
+    <section data-screen="usage" class="workspace-panel" hidden>
+      <h2 data-copy="usage">Usage</h2>
+      <dl id="usage-metrics" class="workspace-metrics"></dl>
+      <button id="refresh-usage" class="button outline" type="button" data-copy="refresh">Cập nhật</button>
+    </section>
+
+    <section data-screen="keys" class="workspace-panel" hidden>
+      <h2 data-copy="keys">API keys</h2>
+      <form id="key-form" class="workspace-form">
+        <label><span data-copy="application">Ứng dụng</span><select name="application_id" required></select></label>
+        <fieldset><legend data-copy="scopes">Quyền API</legend>
+          <label><input type="checkbox" name="scope" value="predictions:write" checked>predictions:write</label>
+          <label><input type="checkbox" name="scope" value="usage:read" checked>usage:read</label>
+        </fieldset>
+        <button class="button primary" data-copy="issue">Tạo API key</button>
+      </form>
+      <div id="new-key" hidden>
+        <p data-copy="keyOnce">Sao chép ngay. Secret chỉ hiện một lần.</p>
+        <pre id="key-value"></pre>
+        <button id="copy-key" class="button outline" type="button" data-copy="copy">Sao chép</button>
+        <button id="hide-key" class="button outline" type="button" data-copy="hide">Ẩn secret</button>
+      </div>
+      <ul id="key-list" class="workspace-list"></ul>
+    </section>
+
+    <section data-screen="members" class="workspace-panel" hidden>
+      <h2 data-copy="members">Thành viên</h2>
+      <form id="invite-form" class="workspace-form">
+        <label><span data-copy="email">Email</span><input name="email" type="email" required maxlength="254"></label>
+        <button class="button primary" data-copy="invite">Gửi hoặc cấp lại lời mời</button>
+      </form>
+      <ul id="member-list" class="workspace-list"></ul>
+      <h3 data-copy="invitations">Lời mời</h3>
+      <ul id="invite-list" class="workspace-list"></ul>
+    </section>
+  </div>
+</section>
+<script type="module" src="/assets/workspace.js"></script>

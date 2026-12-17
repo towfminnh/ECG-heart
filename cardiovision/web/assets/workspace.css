@@ -1,0 +1,31 @@
+.workspace { padding-block: clamp(32px, 6vw, 88px); min-height: 72vh; }
+.workspace-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.workspace-header h1 { font-size: clamp(35px, 6vw, 78px); }
+#team-context, .workspace-status { color: var(--muted); overflow-wrap: anywhere; }
+.workspace-status { min-height: 2.5em; padding-block: 8px; }
+.workspace-panel { border-top: 1px solid #505050; padding-block: 24px; }
+.workspace-panel h2, .workspace-console { margin-bottom: 16px; }
+.workspace-form { display: grid; align-items: end; gap: 16px; max-width: 32rem; margin: 16px 0; }
+.workspace-form label { display: grid; gap: 4px; }
+.workspace-form fieldset { min-width: 0; display: grid; gap: 8px; border: 1px solid #565656; }
+.workspace-form fieldset label { display: flex; }
+.workspace input:not([type="checkbox"]), .workspace select {
+  width: 100%; min-height: 44px; padding: 8px 12px;
+  border: 1px solid #747474; background: #161616; color: var(--ink); font: inherit;
+}
+.workspace-links { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; }
+.workspace-links button:not(.button), .workspace-links a {
+  padding: 8px 2px; min-height: 44px; border: 0; color: var(--ink);
+  background: transparent; text-decoration: underline; text-underline-offset: 4px;
+}
+.workspace-tabs { border-block: 1px solid #505050; margin-bottom: 26px; }
+.workspace-tabs button[aria-current] { text-decoration-color: #ff6e61; text-decoration-thickness: 2px; }
+.workspace-console { margin-top: 16px; }
+.workspace-console .signal-panel label { padding-block: 12px; }
+.workspace-console .signal-panel select { width: auto; }
+.workspace-console summary { padding-block: 12px; cursor: pointer; }
+.workspace-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(134px, 1fr)); gap: 12px; margin-block: 20px; }
+.workspace-metrics div { border-top: 1px solid #565656; padding-block: 12px; }
+.workspace-metrics dd { font-size: 24px; }
+.workspace-list { padding: 0; list-style: none; margin-block: 20px; }
+.workspace-list li { border-top: 1px solid #505050; padding: 12px 0; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 10px; overflow-wrap: anywhere; }

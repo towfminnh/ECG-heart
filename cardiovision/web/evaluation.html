@@ -1,0 +1,40 @@
+<section class="section evaluation-head">
+  <div class="wrap" data-enter>
+    <p class="eyebrow"><span></span> PTB-XL v1.0.3</p>
+    <h1 data-en="Fold-10 evaluation">Đánh giá Fold-10</h1>
+    <p class="hero-lead" data-en="The benchmark uses the pinned ONNX model on CPU, with the same normalization and thresholds as the demo.">Đánh giá dùng mô hình ONNX đã ghim trên CPU với cùng phép chuẩn hóa và ngưỡng như Demo.</p>
+    <dl class="metrics">
+      <div><dt>Macro AUROC</dt><dd>$auroc</dd></div>
+      <div><dt>Macro F1</dt><dd>$f1</dd></div>
+      <div><dt data-en="Evaluated ECGs">Số ECG đánh giá</dt><dd>$records</dd></div>
+    </dl>
+    <p class="small">Macro AP $ap · <span data-en="Exact match">Khớp toàn bộ</span> $exact_match · Hamming loss $hamming</p>
+    <a class="button outline" href="/evaluation/evidence.json" download="fold10.json"><span data-en="Download aggregate evidence">Tải bằng chứng tổng hợp</span><span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section class="section light" id="per-label">
+  <div class="wrap">
+    <h2 data-en="Performance by label">Kết quả theo nhãn</h2>
+    <p data-en="Scores and error counts at the pinned release thresholds.">Chỉ số và số lỗi theo ngưỡng của phiên bản mô hình đã ghim.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Kết quả theo nhãn" data-en-label="Per-label evaluation metrics">
+      <table><thead><tr><th scope="col" data-en="Label">Nhãn</th><th scope="col" data-en="Threshold">Ngưỡng</th><th scope="col" data-en="Support">Số ca dương</th><th scope="col">AUROC</th><th scope="col">AP</th><th scope="col">F1</th><th scope="col" data-en="False positives">Dương giả</th><th scope="col" data-en="False negatives">Âm giả</th></tr></thead>
+      <tbody>$rows</tbody></table>
+    </div>
+    <div class="findings">
+      <article><h3 data-en="Where errors concentrate">Lỗi tập trung ở đâu</h3><p data-en="HYP had the lowest F1, with $hyp_fp false positives and $hyp_fn missed positives. CD had the most missed positives ($cd_fn). NORM had the highest false-positive rate ($norm_fpr).">HYP có F1 thấp nhất, với $hyp_fp ca dương giả và $hyp_fn ca bỏ sót. CD bị bỏ sót nhiều nhất ($cd_fn ca). NORM có tỷ lệ dương giả cao nhất ($norm_fpr).</p></article>
+      <article><h3 data-en="Across records">Kết quả trên từng bản ghi</h3><p data-en="$matched records matched all five labels. $extra records had extra labels only, $missing had missing labels only, and $both had both kinds of error.">$matched bản ghi khớp cả năm nhãn. $extra bản ghi chỉ thừa nhãn, $missing chỉ thiếu nhãn và $both vừa thừa vừa thiếu.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap method">
+    <h2 data-en="Cohort and method">Dữ liệu và phương pháp</h2>
+    <ul>
+      <li data-en="$records ECGs from $patients patients met the publisher's eligibility rule. $excluded of $fold_records fold records lacked a mapped diagnostic superclass.">$records ECG của $patients bệnh nhân đạt tiêu chí của tác giả mô hình. $excluded trong số $fold_records bản ghi thiếu nhóm nhãn chẩn đoán tương ứng.</li>
+      <li data-en="TDM reproduced the benchmark on the publisher's held-out fold and served the same model release. Other datasets and clinical performance require separate evaluation.">TDM tái lập benchmark trên tập kiểm thử của tác giả và triển khai cùng phiên bản mô hình. Cần đánh giá riêng trên dữ liệu khác và trong thực hành lâm sàng.</li>
+      <li data-en="The publisher reports macro AUROC of 0.9247 and macro F1 of 0.7454 in the pinned model configuration.">Tác giả công bố macro AUROC 0.9247 và macro F1 0.7454 trong cấu hình mô hình đã ghim.</li>
+    </ul>
+    <pre><code>uv run --locked python -m cardiovision.stage
+uv run --locked python -m cardiovision.evaluation .local/ptb-xl</code></pre>
+  </div>
+</section>

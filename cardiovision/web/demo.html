@@ -1,0 +1,56 @@
+<section class="hero" data-enter>
+  <div class="wrap hero-inner">
+    <div class="hero-text hero-copy">
+      <h1 data-en="ECG inference for research">Phân tích ECG cho nghiên cứu</h1>
+      <p class="hero-lead" data-en="TDM gives engineering teams an API that returns five PTB-XL label scores for a 12-lead ECG.">TDM cung cấp API cho đội kỹ thuật để tính điểm năm nhãn PTB-XL từ ECG 12 chuyển đạo.</p>
+      <a class="button primary" id="hero-run" href="#sample"><span data-en="Run sample ECG">Chạy ECG mẫu</span><span aria-hidden="true">↓</span></a>
+    </div>
+    <dl class="hero-facts">
+      <div><dt data-en="Recording">Bản ghi</dt><dd data-en="12 leads">12 chuyển đạo</dd></div>
+      <div><dt data-en="Duration">Thời lượng</dt><dd data-en="10 seconds">10 giây</dd></div>
+      <div><dt data-en="Sampling rate">Tần số lấy mẫu</dt><dd>100 Hz</dd></div>
+    </dl>
+  </div>
+</section>
+<section id="sample" class="section workbench">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow"><span></span> PTB-XL · 00001_lr</p><h2 data-en="Run the sample ECG">Kết quả ECG mẫu</h2></div>
+      <p data-en="The lead selector changes the preview. The model always uses all 12 leads.">Đổi chuyển đạo chỉ thay đổi đồ thị xem trước. Mô hình luôn dùng đủ 12 chuyển đạo.</p>
+    </div>
+    <div class="console">
+      <div class="signal-panel">
+        <div class="panel-top">
+          <h3 data-en="ECG waveform">Dạng sóng ECG</h3>
+          <label><span data-en="Lead">Chuyển đạo</span> <select id="lead" disabled>$leads</select></label>
+        </div>
+        <canvas id="waveform" height="240" role="img" aria-label="Dạng sóng ECG mẫu, chuyển đạo II"></canvas>
+        <div class="axis" aria-hidden="true"><span>0 s</span><span>2 s</span><span>4 s</span><span>6 s</span><span>8 s</span><span>10 s</span></div>
+        <p id="signal-message" class="small" role="status">Đang tải ECG mẫu…</p>
+        <p class="interpretation" data-en="Each label is selected when its score reaches or exceeds its own threshold. A recording may have zero, one or several selected labels. Results are for research use.">Mỗi nhãn được chọn khi điểm đạt hoặc vượt ngưỡng riêng. Một bản ghi có thể có không, một hoặc nhiều nhãn được chọn. Kết quả chỉ dùng cho nghiên cứu.</p>
+      </div>
+      <div class="output-panel">
+        <div class="panel-top"><h3 data-en="Model scores">Điểm mô hình</h3><span class="small" data-en="Score / threshold">Điểm / ngưỡng</span></div>
+        <dl class="scores">$scores</dl>
+        <p id="model-version" class="version" hidden></p>
+        <button class="button primary" id="run" type="button"><span data-en="Run sample prediction">Chạy dự đoán mẫu</span><span aria-hidden="true">↗</span></button>
+        <p id="prediction-status" class="small" role="status"></p>
+        $private_link
+        <noscript><p>Bật JavaScript để chạy Demo. Enable JavaScript to run the demo.</p></noscript>
+      </div>
+    </div>
+    $case_link
+  </div>
+</section>
+$case
+<section class="section light" id="roadmap">
+  <div class="wrap roadmap">
+    <div><h2 data-en="Product roadmap">Lộ trình sản phẩm</h2><a class="button outline" href="/api-docs"><span data-en="Read the API docs">Đọc tài liệu API</span><span aria-hidden="true">↗</span></a></div>
+    <ol class="roadmap-list">
+      <li><h3>Cloud API</h3><p data-en="Versioned inference and integration documentation.">API dự đoán có phiên bản và tài liệu tích hợp.</p><span data-en="Local preview">Chạy local</span></li>
+      <li><h3>Edge AI</h3><p data-en="Offline inference on a gateway or local computer.">Chạy mô hình ngoại tuyến trên gateway hoặc máy tính.</p><span data-en="Planned">Dự kiến</span></li>
+      <li><h3>Embedded AI</h3><p data-en="Inference on the ECG acquisition device.">Chạy mô hình trên thiết bị thu ECG.</p><span data-en="Planned">Dự kiến</span></li>
+    </ol>
+  </div>
+</section>
+<script type="module" src="/assets/demo.js"></script>

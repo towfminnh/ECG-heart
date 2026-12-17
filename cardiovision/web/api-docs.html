@@ -1,0 +1,49 @@
+<section class="section api-guide">
+  <div class="wrap" data-enter>
+    <h1 data-en="ECG prediction API">API dự đoán ECG</h1>
+    <p class="hero-lead" data-en="Send a 10-second, 12-lead ECG at 100 Hz from your backend using a scoped bearer API key. The response includes five scores, selected labels and the model version.">Gửi ECG 12 chuyển đạo dài 10 giây ở 100 Hz từ backend bằng bearer API key có scope phù hợp. Phản hồi gồm năm điểm, các nhãn được chọn và phiên bản mô hình.</p>
+    <div class="actions">
+      $key_link
+      <a class="button outline" href="/docs" aria-describedby="swagger-note"><span data-en="Open Swagger UI">Mở Swagger UI</span><span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/openapi.json" data-en="View OpenAPI JSON">Xem OpenAPI JSON</a>
+    </div>
+    <p id="swagger-note" class="small" data-en="Swagger UI is a separate interactive reference. Protected requests require your API key.">Swagger UI mở trang tham chiếu tương tác riêng. Các request được bảo vệ cần API key của bạn.</p>
+    <div class="endpoints">
+      <article><h2><code>POST /v1/predictions</code></h2><p data-en="One ECG in millivolts with 1,000 samples per lead.">Một ECG tính theo mV, gồm 1.000 mẫu mỗi chuyển đạo.</p><code>predictions:write</code></article>
+      <article><h2><code>GET /v1/usage</code></h2><p data-en="Your organization's current usage and limits in UTC.">Lượt dùng và giới hạn hiện tại của tổ chức theo UTC.</p><code>usage:read</code></article>
+    </div>
+  </div>
+</section>
+<section class="section light">
+  <div class="wrap">
+    <h2 data-en="Example integration">Ví dụ tích hợp</h2>
+    <p data-en="Set CARDIO_API_KEY in your backend environment. Use the public JSON to test the request.">Đặt CARDIO_API_KEY trong môi trường backend. Dùng JSON mẫu công khai để thử request.</p>
+    <div class="examples">
+      <article><h3 data-en="Request · public PTB-XL recording">Request · bản ghi PTB-XL công khai</h3><pre><code>curl --fail -o sample.json \
+  $base_url/demo/sample.json
+
+curl --fail-with-body $base_url/v1/predictions \
+  -H "Authorization: Bearer $$CARDIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @sample.json</code></pre><a class="text-link" href="/demo/sample.json" download="sample.json" data-en="Download sample JSON ↓">Tải JSON mẫu ↓</a></article>
+      <article><h3 data-en="Response · illustrative values">Response · giá trị minh họa</h3><pre><code>{
+  "request_id": "7b815968cf5d4cc38ae2ebca97f87d6c6",
+  "model_version": "$model_version",
+  "scores": {
+    "NORM": 0.91, "MI": 0.05, "STTC": 0.06,
+    "CD": 0.12, "HYP": 0.08
+  },
+  "predicted_labels": ["NORM"]
+}</code></pre></article>
+    </div>
+    <h3 data-en="Limits and errors">Giới hạn và lỗi</h3>
+    <ul class="api-errors">
+      <li><code>401 invalid_key</code> · <span data-en="Supply an active API key.">Dùng API key còn hiệu lực.</span></li>
+      <li><code>403 missing_scope</code> · <span data-en="Use a key with the endpoint's scope.">Dùng key có scope của endpoint.</span></li>
+      <li><code>413 body_too_large</code> · <span data-en="Keep the body at or below 524,288 bytes.">Giữ body tối đa 524.288 byte.</span></li>
+      <li><code>422 invalid_ecg</code> · <span data-en="Compare the JSON fields, lead order and recording shape with the sample.">Đối chiếu trường JSON, thứ tự chuyển đạo và kích thước dữ liệu với mẫu.</span></li>
+      <li><code>429 quota_exhausted</code> · <span data-en="Check organization limits in Usage and wait the Retry-After interval.">Kiểm tra giới hạn tổ chức trong Usage và đợi theo Retry-After.</span></li>
+      <li><code>503</code> · <span data-en="Check readiness and Usage before retrying an ambiguous prediction.">Kiểm tra readiness và Usage trước khi chạy lại nếu chưa rõ kết quả.</span></li>
+    </ul>
+  </div>
+</section>

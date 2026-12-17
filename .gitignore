@@ -1,0 +1,17 @@
+/.local/
+/.venv/
+__pycache__/
+.pytest_cache/
+
+# Keep local settings, credentials and documentation out of the initial release.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.md
+*.MD
+/.aws/
+/.agents/
+/.codex/

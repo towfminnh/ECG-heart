@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi" data-type="software" data-portal="$portal_marker">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Chạy thử ECG 12 chuyển đạo với mô hình ONNX và xem kết quả đánh giá PTB-XL.">
+  <meta name="theme-color" content="#181818">
+  <title data-en="$title_en · TDM">$title · TDM</title>
+  <link rel="icon" href="/assets/tdm-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/design-tokens.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="module" src="/assets/language.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="skip" href="#main" data-en="Skip to content">Đến nội dung chính</a>
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Trang chủ TDM" data-en-label="TDM home"><img src="/assets/tdm-logo.webp" alt="" width="87" height="30"></a>
+      <nav aria-label="Điều hướng chính" data-en-label="Main navigation">$navigation</nav>
+      <button class="language" id="language" type="button" aria-label="Switch to English">EN</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">$content</main>
+  <footer class="closing">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="Trang chủ TDM" data-en-label="TDM home"><img src="/assets/tdm-logo.webp" alt="" width="87" height="30"></a>
+      <p><span data-en="Research use only.">Chỉ dùng cho nghiên cứu.</span> <a href="https://physionet.org/content/ptb-xl/1.0.3/">PTB-XL v1.0.3</a> · <a href="https://huggingface.co/MHkhan50/ptbxl-ecg-resnet/tree/$revision">MHkhan50/ptbxl-ecg-resnet</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!cardiovision/
+!cardiovision/**
+**/__pycache__/
+!docs/
+!docs/evidence/
+!docs/evidence/fold10.json
+!docs/evidence/fold10-case.json

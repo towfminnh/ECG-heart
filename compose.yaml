@@ -1,0 +1,28 @@
+name: cardiovision-local
+
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${CARDIO_PORT:-8000}:8000"
+    environment:
+      CARDIO_MODEL_DIR: /model
+      CARDIO_DB: /var/lib/cardiovision/state.db
+      CARDIO_MINUTE_LIMIT: ${CARDIO_MINUTE_LIMIT:-30}
+      CARDIO_DAILY_LIMIT: ${CARDIO_DAILY_LIMIT:-300}
+    volumes:
+      - type: bind
+        source: ${CARDIO_MODEL_HOST_DIR:-./.local/model}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+      - state:/var/lib/cardiovision
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  state:
