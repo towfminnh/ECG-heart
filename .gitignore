@@ -12,6 +12,7 @@ __pycache__/
 *.pfx
 *.md
 *.MD
+!/README.md
 /.aws/
 /.agents/
 /.codex/
