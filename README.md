@@ -1,16 +1,19 @@
 # TDM ECG
 
-TDM ECG is a bilingual research demo for developers exploring automated classification of 12-lead ECGs. It shows what an ECG model predicts, where each classification threshold sits, and where the model can miss a label.
+TDM ECG is a research platform for analysing 12-lead electrocardiograms. It gives ECG researchers and software developers a way to try a pretrained model, inspect its errors, and test an API integration without setting up the model themselves.
 
-**Live demo:** [tdm-ecg.japanwest.cloudapp.azure.com](https://tdm-ecg.japanwest.cloudapp.azure.com/)
+**Website** [tdm-ecg.japanwest.cloudapp.azure.com](https://tdm-ecg.japanwest.cloudapp.azure.com/)
 
-**Stack:** Python, FastAPI, ONNX Runtime on CPU, PostgreSQL, Docker Compose, Caddy, and an Azure Linux VM. The browser UI uses HTML, CSS, and JavaScript.
+## What’s ready
 
-**What works**
-- Run a public PTB-XL recording, inspect all 12 leads, and see five scores and thresholds.
-- Review the Fold-10 evaluation, including a verified case where the model missed HYP.
-- Test the team workspace, scoped API keys, and usage quotas with verified accounts.
+- A Vietnamese and English website that plots all 12 leads from a public PTB-XL recording and shows the model’s five scores and thresholds.
+- A Fold-10 evaluation with results by label and a verified case where the model missed HYP.
+- A team workspace and prediction API with scoped keys, usage tracking, and quotas per organisation.
 
-**Next:** Connect an email provider for public signup, invitations, and password reset.
+## Tech stack
 
-The demo is for research use.
+Python, FastAPI, ONNX Runtime on CPU, and PostgreSQL. The frontend uses HTML, CSS, and JavaScript. Docker Compose and Caddy run the site on an Azure Linux VM.
+
+## Next
+
+Connect an email provider so users can verify accounts, accept team invitations, and reset passwords from their own inboxes.
