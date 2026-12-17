@@ -1,6 +1,7 @@
 """Server-rendered portfolio pages and static assets."""
 
 import json
+import os
 from html import escape
 from pathlib import Path
 from string import Template
@@ -101,9 +102,10 @@ def mount_website(app: FastAPI, *, portal=False) -> None:
     @app.get("/api-docs", include_in_schema=False)
     def api_guide(request: Request):
         key_link = '<a class="button outline" href="/workspace?next=keys" data-en="Create API key">Tạo API key</a>' if portal else ""
+        origin = os.environ.get("CARDIO_PORTAL_ORIGIN") or f"http://127.0.0.1:{request.url.port or (8001 if portal else 8000)}"
         return render(
             "/api-docs", "api-docs", portal=portal, model_version=MODEL_VERSION,
-            base_url=f"http://127.0.0.1:{request.url.port or (8001 if portal else 8000)}", key_link=key_link,
+            base_url=escape(origin.rstrip("/")), key_link=key_link,
         )
 
     if portal:

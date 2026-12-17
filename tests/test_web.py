@@ -59,6 +59,15 @@ def test_public_brand_and_research_journey(public_app):
     assert "0.0255" in demo and "0.25" in demo
 
 
+def test_api_docs_use_configured_portal_origin(public_app, monkeypatch):
+    client, _, _, _ = public_app
+    monkeypatch.setenv("CARDIO_PORTAL_ORIGIN", "https://ecg.example.test/")
+    guide = client.get("/api-docs", headers={"Host": "different.example.test"}).text
+    assert "https://ecg.example.test/demo/sample.json" in guide
+    assert "https://ecg.example.test/v1/predictions" in guide
+    assert "different.example.test" not in guide
+
+
 @pytest.mark.parametrize("altered", [None, b"invalid JSON", b'{"score":0.25}'])
 def test_missing_or_damaged_case_is_suppressed(public_app, tmp_path, monkeypatch, altered):
     client, _, _, _ = public_app
