@@ -14,6 +14,9 @@ TDM ECG is a research platform for analysing 12-lead electrocardiograms. It give
 
 Python, FastAPI, ONNX Runtime on CPU, and PostgreSQL. The frontend uses HTML, CSS, and JavaScript. Docker Compose and Caddy run the site on an Azure Linux VM.
 
-## Next
+## Next development priorities
 
-Connect an email provider so users can verify accounts, accept team invitations, and reset passwords from their own inboxes.
+The next phase focuses on bringing 12-lead ECG inference closer to where signals are collected.
+
+- **Edge AI** — Prototype offline inference on local gateways or edge computers. Compare prediction scores and labels against the current ONNX CPU baseline and measure latency and memory use.
+- **Embedded AI** — Evaluate whether the ECG pipeline can run on resource-constrained hardware. Measure how model quantization affects prediction quality, memory use, and inference time on the target device.
